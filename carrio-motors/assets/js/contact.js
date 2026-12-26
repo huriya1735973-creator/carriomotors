@@ -1,0 +1,12 @@
+(function(){
+  'use strict';
+  const $=window.jQuery;
+  function toast(message,type){const id='toast'+Date.now();$('#toastContainer').append(`<div id="${id}" class="toast text-bg-${type||'primary'} show" role="status"><div class="d-flex"><div class="toast-body">${$('<div>').text(message).html()}</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div></div>`);setTimeout(()=>$('#'+id).remove(),5000);}
+  function validForm(form){let ok=true;$(form).find('[required]').each(function(){let valid=this.checkValidity();if(this.type==='checkbox')valid=this.checked;$(this).toggleClass('is-invalid',!valid).toggleClass('is-valid',valid);if(!valid)ok=false;});return ok&&form.checkValidity();}
+  $(document).ready(function(){
+    $('#contactForm').on('submit',function(e){e.preventDefault();if(!validForm(this)){$(this).find(':invalid').first().trigger('focus');return;}const data={name:this.elements.name.value,email:this.elements.email.value,phone:this.elements.phone.value,subject:this.elements.subject.value,department:this.elements.department.value,message:this.elements.message.value,createdAt:new Date().toISOString()};let enquiries=[];try{enquiries=JSON.parse(localStorage.getItem('carrioEnquiries')||'[]');}catch(e){enquiries=[];}enquiries.push(data);localStorage.setItem('carrioEnquiries',JSON.stringify(enquiries));toast('Demo enquiry stored in this browser. No email was sent.','success');this.reset();$(this).find('.is-valid,.is-invalid').removeClass('is-valid is-invalid');});
+    $('#financeEnquiryForm').on('submit',function(e){e.preventDefault();if(!validForm(this)){return;}const record={name:$('#financeName').val(),email:$('#financeEmail').val(),phone:$('#financePhone').val(),vehicle:$('#financeVehicle').val(),createdAt:new Date().toISOString()};let list=[];try{list=JSON.parse(localStorage.getItem('carrioFinanceEnquiries')||'[]');}catch(e){list=[];}list.push(record);localStorage.setItem('carrioFinanceEnquiries',JSON.stringify(list));toast('Finance demo enquiry saved locally.','success');this.reset();});
+    $('#newsletterForm').on('submit',function(e){e.preventDefault();const email=$('#newsletterEmail')[0];if(!email.checkValidity()){email.reportValidity();return;}toast('Newsletter demo accepted; no email was transmitted.','primary');this.reset();});
+  });
+  window.CarrioContact={toast};
+})();

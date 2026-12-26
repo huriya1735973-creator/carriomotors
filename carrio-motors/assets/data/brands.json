@@ -1,0 +1,9 @@
+[
+  {"name":"BMW","logo":"assets/images/brands/bmw.svg","description":"Executive sedans, dynamic sports cars and a growing electric lineup."},
+  {"name":"Audi","logo":"assets/images/brands/audi.svg","description":"Progressive design, refined performance and premium technology."},
+  {"name":"Hyundai","logo":"assets/images/brands/hyundai.svg","description":"Versatile family vehicles, efficient hybrids and modern EVs."},
+  {"name":"Jeep","logo":"assets/images/brands/jeep.svg","description":"Adventure-ready SUVs and iconic off-road capability."},
+  {"name":"Suzuki","logo":"assets/images/brands/suzuki.svg","description":"Compact, efficient mobility for urban and everyday journeys."},
+  {"name":"Kia","logo":"assets/images/brands/kia.svg","description":"Bold styling, practical space and future-focused electric models."},
+  {"name":"MG","logo":"assets/images/brands/mg.svg","description":"Value-led SUVs, hatchbacks and emerging electric models."}
+]
